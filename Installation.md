@@ -1,4 +1,4 @@
-## Installation
+# Installation
 
 To convert example1.xml you need:
 - The scripts (keep this folder structure):

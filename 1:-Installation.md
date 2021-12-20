@@ -24,3 +24,5 @@ which should leave you with a folder ``aux_files`` and two .tex files in it.
 For detailed usage, see
 
 ``python generate_exam.py -h``
+
+For generating PDF files, see [here](https://github.com/Ryz3D/generate_exam2/wiki/Extra:-Generating-PDF)

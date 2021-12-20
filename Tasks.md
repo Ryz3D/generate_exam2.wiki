@@ -1,6 +1,6 @@
 # Tasks
 
-Typically you would put such tasks in a task file though, for reference have a look at examples/tasks/coil1_en.xml and include them by defining a task variable in the main file (assuming "taskfile.xml" is next to the main file):
+Typically you would put a task such as the one at the end of the previous page in a task file though, for reference have a look at examples/tasks/coil1_en.xml and include them by defining a task variable in the main file (assuming "taskfile.xml" is next to the main file):
 
 ```
 tasks = ["taskfile"]

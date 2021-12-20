@@ -20,3 +20,7 @@ The easiest way to launch is from the folder where generate_exam.py is located a
 ``python generate_exam.py -t example1``
 
 which should leave you with a folder ``aux_files`` and two .tex files in it.
+
+For detailed usage, see
+
+``python generate_exam.py -h``

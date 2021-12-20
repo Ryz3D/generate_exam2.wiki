@@ -1,6 +1,6 @@
 # Solutions
 
-As shown [here](3:-Writing-a-basic-template), you can use the default ``sol`` formatter to show solutions on how to calculate a specific variable. As you might have noticed the program typically outputs two files, which are supposed to be a task file without solutions and also one with solutions. To include this functionality there is a variable called "SHOW_SOL", which you can very neatly combine with jinja if-statements:
+As shown [here](/Ryz3D/generate_exam2/wiki/3:-Writing-a-basic-template), you can use the default ``sol`` formatter to show solutions on how to calculate a specific variable. As you might have noticed the program typically outputs two files, which are supposed to be a task file without solutions and also one with solutions. To include this functionality there is a variable called "SHOW_SOL", which you can very neatly combine with jinja if-statements:
 
 ```
 {% if SHOW_SOL %}

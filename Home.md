@@ -1,4 +1,4 @@
-# Installation
+## Installation
 
 To convert example1.xml you need:
 - The scripts (keep this folder structure):
@@ -29,7 +29,7 @@ To check if it's installed successfully execute this in your terminal:
 
 ``pdflatex --version``
 
-To install it I'd personally recommend [MiKTeX](https://miktex.org/download), but most LaTeX installations should work.
+To install it I'd personally recommend getting [MiKTeX](https://miktex.org/download), but most LaTeX installations should work.
 
 ## The Scripts
 
@@ -65,7 +65,7 @@ It gets interesting when we use some more complex formatters like ``sol``:
 ```
 Task: Given a circle of radius {{ geg("r") }}m, calculate the area {{ ges("A") }} in m$^2$.
 
-Solution: {{ sol("A") }}m$^2$
+Solution: ${{ sol("A") }}$m$^2$
 ```
 
 ![render](https://i.imgur.com/cwCCLsd.png)
@@ -77,3 +77,154 @@ r = rand(0.1, 1, 0.1) # min: 0.1, max: 1, step: 0.1
 ```
 
 ![render](https://i.imgur.com/aiWbBur.png)
+
+A template is written in .xml so you need to split all of this up into some tags, but it's rather simple:
+
+```
+<xml>
+<env>
+exam
+</env>
+
+<variables>
+r = rand(0.1, 1, 0.1) # min: 0.1, max: 1, step: 0.1
+pi = 3.141592653
+A = pi * r ** 2
+</variables>
+
+<latex>
+\documentclass{article}
+\begin{document}
+
+Task: Given a circle of radius {{ geg("r") }}m, calculate the area {{ ges("A") }} in m$^2$.
+
+Solution: ${{ sol("A") }}$m$^2$
+
+\end{document}
+</latex>
+</xml>
+```
+
+And this should be a valid template to pass to the tool.
+
+## Tasks
+
+Typically you would put such tasks in a task file though, for reference have a look at examples/tasks/coil1_en.xml and include them by defining a task variable in the main file (assuming "taskfile.xml" is next to the main file):
+
+```
+tasks = ["taskfile"]
+```
+
+and you need to provide a place where to put the tasks in the latex code:
+
+```
+<latex>
+\documentclass{article}
+\begin{document}
+
+{{ TASKS }}
+
+\end{document}
+</latex>
+```
+
+The only difference when copying to a task file is that the environment is only defined in the main file, so you should remove it from your task. Also I recommend to put the LaTeX initialization (\begin and \end) in the main file, so your task can get right to defining text.
+
+## Subtasks
+
+The task files are actually split again, but this time not into another file, but instead into another .xml tag:
+
+```
+<latex>
+{{ SUBTASKS }}
+</latex>
+
+<subtask>
+<points>3</points>
+<latex>
+this will be inserted into SUBTASKS!
+</latex>
+</subtask>
+```
+
+As you can see, there is not much a subtask can do except define a LaTeX template. Most calculations should be done outside of the subtasks, so a task defines all the neccessary variables for its subtasks. Variables that are used in multiple tasks (Often constants like pi) should be defined in the main file.
+
+## Points
+
+One thing the subtasks can do though is define points. These will be accessible through the variable POINTS, like this:
+
+```
+<subtask>
+<points>3</points>
+<latex>
+I'm worth {{ POINTS }} points!
+</latex>
+</subtask>
+```
+
+These will be summed up so a task can show its total points:
+
+```
+<latex>
+We are worth {{ POINTS_TASK }} points!
+
+{{ SUBTASKS }}
+</latex>
+```
+
+And all tasks are summed up too, for usage in the main file:
+
+```
+<latex>
+\documentclass{article}
+\begin{article}
+
+All of these tasks will sum up to: {{ POINTS_TOTAL }} points...
+
+{{ TASKS }}
+
+\end{article}
+</latex>
+```
+
+## Solutions
+
+As shown above, you can use the default ``sol`` formatter to show solutions on how to calculate a specific variable. As you might have noticed the program typically outputs two files, which are supposed to be a task file without solutions and also one with solutions. To include this functionality there is a variable called "SHOW_SOL", which you can very neatly combine with jinja if-statements:
+
+```
+{% if SHOW_SOL %}
+
+${{ sol("R_m") }}\Omega$
+
+{% endif %}
+```
+
+And to leave some space instead of the solution, i.e. for a print version, you can simply use an else statement:
+
+```
+{% if SHOW_SOL %}
+
+${{ sol("R_m") }}\Omega$
+
+{% else %}
+
+{{ empty * 1 }}
+
+{% endif %}
+```
+
+There are dozens of ways to define your space, but I've decided to simply use a variable in my main file (this is actually used like this in example1_en.xml):
+
+```
+empty = "\\vspace{\\baselineskip}"
+```
+
+This way you can easily tweak the size, color, content, etc. of all of your blank spaces. A neat trick as seen above is to multiply this string with a number. This simply repeats the string, so you can multiply with three in order to get three blank lines.
+
+## Settings
+
+The settings are overrideable at multiple points:
+1. The least important is the environment, it defines a default_settings object
+2. The more important one is the main template file, you can add a <settings> tag
+3. The most important is the task file, the <settings> tag has the same format
+

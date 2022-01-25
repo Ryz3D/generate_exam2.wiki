@@ -9,11 +9,4 @@ If the environment(s) don't define any default_settings, there are default defau
 
 If there are multiple environments, the settings are updated from top to bottom. Meaning the bottom <env> tag has priority.
 
-The following settings are available:
-
-- precision (default 4): Sets decimal precision of ftos
-- decimal_separator (default "."): Sets decimal separator of ftos
-- task_join (default \n): Inserted after every task
-- subtask_join (default \n): Inserted after every subtask
-- e_max (default 2): The highest exponent after which scientific notation is used
-- e_min (default -2): The lowest exponent using normal notation
+All available settings are listed in the [[ Documentation ]].

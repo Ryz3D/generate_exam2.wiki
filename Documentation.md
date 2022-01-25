@@ -61,7 +61,7 @@ In template (base, task or subtask)
 | POINTSUM_TOTAL | Total sum of points defined in all subtasks |
 | POINT_ARRAY* | List of POINTSUM_TASK for every task |
 | SHORT_NAME_ARRAY* | List of SHORT_NAME or formatted short_name_format (from settings) for every task |
-| SHOW_SOL | True if this will be a solution, use with [Jinja "if"](https://jinja.palletsprojects.com/en/3.0.x/templates/#if) |
+| SHOW_SOL | True if generating a solution, use with [Jinja "if"](https://jinja.palletsprojects.com/en/3.0.x/templates/#if) |
 
 \* = These values are lists, you will probably want to pass them to a formatter
 

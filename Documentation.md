@@ -15,10 +15,10 @@
 _Note: Settings are always of type string_
 
 ## Set
-In environment file, settings tag (base or task file) or not at all to use default settings.
+In environment, settings tag (base or task file) or not at all to use default settings.
 
 ## Get
-In environment file via ``environments._envhelper.settings``
+In environment via ``environments._envhelper.settings``
 
 ***
 
@@ -38,7 +38,7 @@ In environment file via ``environments._envhelper.settings``
 In base ``<variables>``
 
 ## Get
-In template (base, task or subtask)
+In template (base, task or subtask) or in environment via ``environments._envhelper.vars``
 
 ***
 

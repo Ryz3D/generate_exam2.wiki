@@ -76,7 +76,7 @@ x = math.log10(5)
 
 ## ``formatters``
 
-Now we get to the most important part. Formatters are available to call from your <latex> tag and they return a string to insert whereever they were called, like this:
+Now we get to the most important part. Formatters are available to call from your LaTeX template and they return a string to insert whereever they were called, like this:
 
 ```py
 "test": lambda: "Teeeeeest"

@@ -24,10 +24,10 @@ In environment via ``environments._envhelper.settings``
 
 | Name | Parsed | Default | Description |
 | ---- | ------ | ------- | ----------- |
-| precision | Int | 4 | Number of decimal places |
-| decimal_separator | | . | Decimal separator |
-| task_join | | \n | String placed between generated tasks |
-| subtask_join | | \n | String placed between subtasks |
+| precision | Int | 4 | Number of decimal places when using ftos |
+| decimal_separator | | . | Decimal separator used by ftos |
+| task_join | | \n | String placed after every generated tasks (at the end too!) |
+| subtask_join | | \n | String placed after every subtask (at the end too!) |
 | e_max | Int | 2 | Highest exponent without scientific notation |
 | e_min | Int | -2 | Lowest exponent without scientific notation |
 | short_name_format | | A{} | Is formatted with the task number (starts at 1) and used if no SHORT_NAME is set in task |

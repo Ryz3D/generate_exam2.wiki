@@ -19,4 +19,4 @@ and you need to provide a place where to put the tasks in the latex code:
 </latex>
 ```
 
-The main difference when copying to a task file is that the environment is only defined in the main file, so you should remove it from your task. Also I recommend to put the LaTeX initialization (\begin and \end) in the main file, so your task can get right to defining text.
+The main difference when copying to a task file is that the environment is only defined in the main file, so you should remove it from your task. Also you should put the LaTeX initialization (\begin and \end) in the base file so multiple tasks are possible inside of it.

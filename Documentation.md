@@ -26,7 +26,7 @@ In environment via ``environments._envhelper.settings``
 | ---- | ------ | ------- | ----------- |
 | precision | Int | 4 | Number of decimal places when using ftos |
 | decimal_separator | | . | Decimal separator used by ftos |
-| task_join | | \n | String placed after every generated tasks (at the end too!) |
+| task_join | | \n | String placed after every generated task (at the end too!) |
 | subtask_join | | \n | String placed after every subtask (at the end too!) |
 | e_max | Int | 2 | Highest exponent without scientific notation |
 | e_min | Int | -2 | Lowest exponent without scientific notation |

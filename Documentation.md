@@ -79,6 +79,7 @@ In template (task or subtask)
 | SUBTASKS | Generated data of all defined subtasks |
 | POINTSUM_TASK | Total sum of points defined in subtasks |
 | POINT_ARRAY_TASK* | List of points for every subtask |
+| TASK_N | Task number (starts at 1) |
 
 \* = These values are lists, you will most likely want to pass them to a formatter
 
@@ -90,3 +91,4 @@ In subtask template
 | Name | Description |
 | ---- | ----------- |
 | POINTS | Points value for this subtask |
+| SUBTASK_N | Subtask number (starts at 1) |

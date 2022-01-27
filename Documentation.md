@@ -6,7 +6,7 @@
 | settings | * | * | |
 | variables | * | * | |
 | latex | * | * | * |
-| latexfile | * | * | |
+| latexfile | * | * | * |
 | subtask | | * | |
 | points | | | * |
 
